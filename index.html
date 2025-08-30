@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genny Events & Gifthub - Uganda's Premier Event Designers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#FFF9E6',
+                            200: '#FFEEB8',
+                            300: '#FFE38A',
+                            400: '#FFD85C',
+                            500: '#FFD12E',
+                            600: '#E5BC29',
+                            700: '#CCA724',
+                            800: '#B2921F',
+                            900: '#997D1A',
+                        },
+                        dark: '#1A1A1A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF9E6;
+            color: #1A1A1A;
+        }
+        
+        .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(255, 209, 46, 0.9) 0%, rgba(255, 215, 0, 0.8) 100%);
+        }
+        
+        .gold-text-gradient {
+            background: linear-gradient(90deg, #FFD12E 0%, #CCA724 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gold-border-gradient {
+            border: 3px solid;
+            border-image: linear-gradient(90deg, #FFD12E 0%, #CCA724 100%);
+            border-image-slice: 1;
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #FFD12E;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .testimonial-card {
+            box-shadow: 0 10px 30px rgba(255, 209, 46, 0.2);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center text-white font-bold text-xl mr-2">
+                            G
+                        </div>
+                        <span class="text-xl font-bold playfair text-gold-700">Genny <span class="text-dark">Events & Gifthub</span></span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-dark font-medium hover:text-gold-600">Home</a>
+                        <a href="#services" class="nav-link text-dark font-medium hover:text-gold-600">Services</a>
+                        <a href="#portfolio" class="nav-link text-dark font-medium hover:text-gold-600">Portfolio</a>
+                        <a href="#about" class="nav-link text-dark font-medium hover:text-gold-600">About</a>
+                        <a href="#testimonials" class="nav-link text-dark font-medium hover:text-gold-600">Testimonials</a>
+                        <a href="#contact" class="nav-link text-dark font-medium hover:text-gold-600">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-dark hover:text-gold-600 focus:outline-none" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-white shadow-lg" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:text-gold-600">Home</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:text-gold-600">Services</a>
+                <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:text-gold-600">Portfolio</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:text-gold-600">About</a>
+                <a href="#testimonials" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:text-gold-600">Testimonials</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:text-gold-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden">
+        <div class="absolute inset-0 hero-gradient opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold playfair leading-tight mb-6">
+                        <span class="gold-text-gradient">Elevating</span> Your Events <br>
+                        <span class="text-gold-600">With Ugandan Elegance</span>
+                    </h1>
+                    <p class="text-lg text-gray-700 mb-8 max-w-lg">
+                        Genny Events & Gifthub transforms ordinary occasions into extraordinary experiences. Our bespoke event design and gifting services bring your vision to life with African luxury.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="px-8 py-3 bg-gold-500 hover:bg-gold-600 text-white font-medium rounded-full shadow-lg hover-scale transition-all duration-300">
+                            Book a Consultation
+                        </a>
+                        <a href="#portfolio" class="px-8 py-3 border-2 border-gold-500 text-gold-600 font-medium rounded-full hover:bg-gold-100 hover-scale transition-all duration-300">
+                            View Our Work
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="relative z-10 floating">
+                        <img src="https://images.unsplash.com/photo-1519671488599-3faf8d0d872e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Luxury Event Setup" class="rounded-2xl shadow-2xl gold-border-gradient">
+                    </div>
+                    <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-gold-200 rounded-full opacity-70 z-0"></div>
+                    <div class="absolute -top-8 -right-8 w-40 h-40 bg-gold-300 rounded-full opacity-50 z-0"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-gold-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6">
+                    <div class="text-4xl font-bold playfair text-gold-600 mb-2">250+</div>
+                    <div class="text-gray-700">Events Designed</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold playfair text-gold-600 mb-2">98%</div>
+                    <div class="text-gray-700">Client Satisfaction</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold playfair text-gold-600 mb-2">15+</div>
+                    <div class="text-gray-700">Years Experience</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl font-bold playfair text-gold-600 mb-2">50+</div>
+                    <div class="text-gray-700">Awards Won</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold-500 font-medium">OUR SPECIALTIES</span>
+                <h2 class="text-3xl md:text-4xl font-bold playfair mb-4">Exquisite <span class="gold-text-gradient">Event Services</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We offer a comprehensive range of event design and gifting services tailored to your unique needs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-scale transition-all duration-300 border-t-4 border-gold-500">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center text-gold-600 mb-6">
+                        <i class="fas fa-ring text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold playfair mb-3">Wedding Design</h3>
+                    <p class="text-gray-600 mb-4">From traditional Ugandan weddings to contemporary celebrations, we create magical moments that last a lifetime.</p>
+                    <a href="#" class="text-gold-600 font-medium flex items-center">
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-scale transition-all duration-300 border-t-4 border-gold-500">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center text-gold-600 mb-6">
+                        <i class="fas fa-briefcase text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold playfair mb-3">Corporate Events</h3>
+                    <p class="text-gray-600 mb-4">Impress your clients and employees with professionally designed corporate events that reflect your brand's excellence.</p>
+                    <a href="#" class="text-gold-600 font-medium flex items-center">
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-scale transition-all duration-300 border-t-4 border-gold-500">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center text-gold-600 mb-6">
+                        <i class="fas fa-gift text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold playfair mb-3">Luxury Gifting</h3>
+                    <p class="text-gray-600 mb-4">Our curated gift collections feature the finest Ugandan craftsmanship, perfect for any occasion.</p>
+                    <a href="#" class="text-gold-600 font-medium flex items-center">
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-scale transition-all duration-300 border-t-4 border-gold-500">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center text-gold-600 mb-6">
+                        <i class="fas fa-birthday-cake text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold playfair mb-3">Birthday Celebrations</h3>
+                    <p class="text-gray-600 mb-4">Transform birthdays into unforgettable experiences with our creative themes and meticulous planning.</p>
+                    <a href="#" class="text-gold-600 font-medium flex items-center">
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-scale transition-all duration-300 border-t-4 border-gold-500">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center text-gold-600 mb-6">
+                        <i class="fas fa-utensils text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold playfair mb-3">Catering Services</h3>
+                    <p class="text-gray-600 mb-4">Experience Uganda's finest cuisine with our premium catering services featuring local and international flavors.</p>
+                    <a href="#" class="text-gold-600 font-medium flex items-center">
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-scale transition-all duration-300 border-t-4 border-gold-500">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center text-gold-600 mb-6">
+                        <i class="fas fa-photo-video text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold playfair mb-3">Event Photography</h3>
+                    <p class="text-gray-600 mb-4">Capture every precious moment with our professional photography services that tell your event's story beautifully.</p>
+                    <a href="#" class="text-gold-600 font-medium flex items-center">
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-16 md:py-24 bg-gold-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold-500 font-medium">OUR WORK</span>
+                <h2 class="text-3xl md:text-4xl font-bold playfair mb-4">Recent <span class="gold-text-gradient">Event Designs</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Browse through our portfolio of stunning event designs that showcase Ugandan elegance at its finest.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Portfolio Item 1 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover-scale transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1519671488599-3faf8d0d872e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Wedding Event" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-bold playfair mb-1">Kampala Royal Wedding</h3>
+                            <p class="text-gold-200">Traditional Ugandan Wedding</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 2 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover-scale transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Corporate Event" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-bold playfair mb-1">Annual Tech Conference</h3>
+                            <p class="text-gold-200">Corporate Event Design</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 3 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover-scale transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Birthday Party" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-bold playfair mb-1">Golden Birthday</h3>
+                            <p class="text-gold-200">Luxury Birthday Celebration</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 4 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover-scale transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Gift Collection" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-bold playfair mb-1">Executive Gift Collection</h3>
+                            <p class="text-gold-200">Corporate Gifting Solution</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 5 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover-scale transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Product Launch" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-bold playfair mb-1">Luxury Product Launch</h3>
+                            <p class="text-gold-200">Brand Activation Event</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 6 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover-scale transition-all duration-300">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Anniversary Party" class="w-full h-80 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-bold playfair mb-1">25th Anniversary</h3>
+                            <p class="text-gold-200">Golden Celebration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="px-8 py-3 bg-gold-500 hover:bg-gold-600 text-white font-medium rounded-full shadow-lg hover-scale transition-all duration-300 inline-flex items-center">
+                    View Full Portfolio <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                <div class="mb-12 lg:mb-0 relative">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884974?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Our Team" class="rounded-xl shadow-xl w-full">
+                    <div class="absolute -bottom-8 -right-8 bg-gold-500 p-6 rounded-xl shadow-lg hidden lg:block">
+                        <div class="text-white text-4xl font-bold playfair">15+</div>
+                        <div class="text-white">Years Experience</div>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-gold-500 font-medium">OUR STORY</span>
+                    <h2 class="text-3xl md:text-4xl font-bold playfair mb-6">Creating <span class="gold-text-gradient">Unforgettable</span> Moments Since 2008</h2>
+                    <p class="text-gray-600 mb-6">
+                        Founded in Kampala, Genny Events & Gifthub began with a simple vision: to bring world-class event design to Uganda while celebrating our rich cultural heritage. What started as a small team of passionate designers has grown into Uganda's premier event planning company.
+                    </p>
+                    <p class="text-gray-600 mb-8">
+                        Our approach combines international standards with authentic Ugandan aesthetics, creating events that are both globally sophisticated and locally meaningful. We take pride in our attention to detail, creative vision, and commitment to excellence.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-check text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Bespoke Designs</h4>
+                                <p class="text-gray-600 text-sm">Tailored to your unique vision</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-check text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Premium Quality</h4>
+                                <p class="text-gray-600 text-sm">Only the finest materials</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-check text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Local Craftsmanship</h4>
+                                <p class="text-gray-600 text-sm">Supporting Ugandan artisans</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-check text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Stress-Free Planning</h4>
+                            <p class="text-gray-600 text-sm">We handle every detail</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="px-8 py-3 border-2 border-gold-500 text-gold-600 font-medium rounded-full hover:bg-gold-100 hover-scale transition-all duration-300 inline-flex items-center">
+                        Meet Our Team <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 md:py-24 bg-gold-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold-500 font-medium">CLIENT LOVE</span>
+                <h2 class="text-3xl md:text-4xl font-bold playfair mb-4">What Our <span class="gold-text-gradient">Clients Say</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Don't just take our word for it - hear from our satisfied clients across Uganda and beyond.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-xl testimonial-card hover-scale transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah K." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sarah K.</h4>
+                            <div class="flex text-gold-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        "Genny Events transformed our wedding into a fairy tale. They incorporated beautiful Ugandan traditions with modern elegance. Every detail was perfect!"
+                    </p>
+                    <div class="text-sm text-gold-600">
+                        <i class="fas fa-calendar-alt mr-2"></i> Kampala Wedding, December 2022
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-xl testimonial-card hover-scale transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="James M." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">James M.</h4>
+                            <div class="flex text-gold-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        "Our corporate gifting program has never been more impressive. The handcrafted Ugandan gifts from Genny Gifthub wowed our international clients."
+                    </p>
+                    <div class="text-sm text-gold-600">
+                        <i class="fas fa-calendar-alt mr-2"></i> Corporate Gifts, March 2023
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-xl testimonial-card hover-scale transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Grace N." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Grace N.</h4>
+                            <div class="flex text-gold-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        "From the initial consultation to the final cleanup, Genny Events made my daughter's birthday magical. The 'African Princess' theme was executed flawlessly."
+                    </p>
+                    <div class="text-sm text-gold-600">
+                        <i class="fas fa-calendar-alt mr-2"></i> Birthday Celebration, July 2023
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 md:py-24 bg-gold-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold playfair mb-6">Ready to Create <span class="text-gold-200">Magic</span> Together?</h2>
+            <p class="text-gold-100 max-w-2xl mx-auto mb-8">
+                Whether you're planning an intimate gathering or a grand celebration, our team is ready to bring your vision to life with Ugandan elegance.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#contact" class="px-8 py-3 bg-white hover:bg-gray-100 text-gold-600 font-medium rounded-full shadow-lg hover-scale transition-all duration-300">
+                    Get Started Today
+                </a>
+                <a href="tel:+256700000000" class="px-8 py-3 border-2 border-white text-white font-medium rounded-full hover:bg-white/10 hover-scale transition-all duration-300 inline-flex items-center">
+                    <i class="fas fa-phone-alt mr-2"></i> Call Us Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <span class="text-gold-500 font-medium">GET IN TOUCH</span>
+                    <h2 class="text-3xl md:text-4xl font-bold playfair mb-6">Let's <span class="gold-text-gradient">Plan</span> Your Event</h2>
+                    <p class="text-gray-600 mb-8 max-w-lg">
+                        Have questions about our services or ready to start planning your event? Fill out the form or contact us directly. Our team typically responds within 24 hours.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 p-3 rounded-full mr-4 text-gold-600">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Our Location</h4>
+                                <p class="text-gray-600">Plot 12, Acacia Avenue<br>Kampala, Uganda</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 p-3 rounded-full mr-4 text-gold-600">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email Us</h4>
+                                <p class="text-gray-600">info@gennyevents.com<br>bookings@gennyevents.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 p-3 rounded-full mr-4 text-gold-600">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Call Us</h4>
+                                <p class="text-gray-600">+256 782099708<br>+256 771884701</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-gold-100 hover:bg-gold-200 rounded-full flex items-center justify-center text-gold-600">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gold-100 hover:bg-gold-200 rounded-full flex items-center justify-center text-gold-600">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gold-100 hover:bg-gold-200 rounded-full flex items-center justify-center text-gold-600">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gold-100 hover:bg-gold-200 rounded-full flex items-center justify-center text-gold-600">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <form id="contact-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition" required>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition">
+                        </div>
+                        <div class="mb-6">
+                            <label for="event-type" class="block text-gray-700 font-medium mb-2">Event Type</label>
+                            <select id="event-type" name="event-type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition">
+                                <option value="">Select an option</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="birthday">Birthday</option>
+                                <option value="anniversary">Anniversary</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Your Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-8 py-3 bg-gold-500 hover:bg-gold-600 text-white font-medium rounded-full shadow-lg hover-scale transition-all duration-300">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gold-500 flex items-center justify-center text-white font-bold text-xl mr-2">
+                            G
+                        </div>
+                        <span class="text-xl font-bold playfair text-gold-500">Genny <span class="text-white">Events & Gifthub</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Uganda's premier event design and gifting company, creating unforgettable experiences since 2008.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-gold-600 rounded-full flex items-center justify-center text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-gold-600 rounded-full flex items-center justify-center text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-gold-600 rounded-full flex items-center justify-center text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-gold-600 rounded-full flex items-center justify-center text-white transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold playfair mb-6 text-gold-400">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold-500 transition">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-gold-500 transition">Services</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-gold-500 transition">Portfolio</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-gold-500 transition">About Us</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-gold-500 transition">Testimonials</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-gold-500 transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold playfair mb-6 text-gold-400">Our Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-gold-500 transition">Wedding Design</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold-500 transition">Corporate Events</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold-500 transition">Luxury Gifting</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold-500 transition">Birthday Celebrations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold-500 transition">Catering Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold-500 transition">Event Photography</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold playfair mb-6 text-gold-400">Contact Info</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-gold-500 mt-1 mr-3"></i>
+                            <span>Plot 12, Acacia Avenue<br>Kampala, Uganda</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-gold-500 mr-3"></i>
+                            <span>info@gennyevents.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-gold-500 mr-3"></i>
+                            <span>+256 782099708</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-gold-500 mr-3"></i>
+                            <span>Mon-Fri: 9AM - 6PM<br>Sat: 10AM - 4PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 mb-4 md:mb-0">
+                    &copy; 2023 Genny Events & Gifthub. All rights reserved.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-gold-500 transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-gold-500 transition">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-gold-500 transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    mobileMenu.classList.add('hidden');
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Here you would typically send the form data to a server
+            // For this example, we'll just show an alert
+            alert(`Thank you, ${name}! We've received your message and will contact you at ${email} shortly.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Scroll reveal animation
+        const scrollReveal = ScrollReveal({
+            origin: 'bottom',
+            distance: '60px',
+            duration: 1000,
+            delay: 200,
+            reset: true
+        });
+
+        // Apply to sections
+        scrollReveal.reveal('section', { interval: 200 });
+    </script>
+</body>
+</html>
